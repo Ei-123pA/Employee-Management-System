@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.model.admincon"
+
+            prefHeight="800.0" prefWidth="1300.0">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" prefHeight="70" spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="20" right="20"/>
+            </padding>
+
+            <!-- Logo/Title -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Circle radius="20" fill="#3498db"/>
+                <Label text="EMS">
+                    <font>
+                        <Font name="Arial" size="24" />
+                    </font>
+                </Label>
+                <Label text="Employee Management System" styleClass="app-subtitle"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- User Info -->
+            <HBox alignment="CENTER" spacing="10">
+                <VBox alignment="CENTER_RIGHT">
+                    <Label fx:id="lblAdminName" text="Administrator" styleClass="user-name"/>
+                    <Label fx:id="lblAdminRole" text="System Admin" styleClass="user-role"/>
+                </VBox>
+                <Circle radius="25" fill="#2c3e50"/>
+            </HBox>
+
+            <Button fx:id="btnLogout" text="Log Out" styleClass="logout-btn">
+                <padding>
+                    <Insets left="10" right="10" top="8" bottom="8"/>
+                </padding>
+            </Button>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="10">
+            <padding>
+                <Insets top="20" bottom="20"/>
+            </padding>
+
+            <!-- Sidebar Title -->
+            <Label text="ADMIN PANEL" styleClass="sidebar-title">
+                <font>
+                    <Font name="Arial" size="18" weight="BOLD"/>
+                </font>
+                <padding>
+                    <Insets left="20" bottom="10"/>
+                </padding>
+            </Label>
+
+            <Separator/>
+
+            <!-- Menu Items -->
+            <VBox styleClass="menu-container" spacing="5">
+                <padding>
+                    <Insets left="10" right="10"/>
+                </padding>
+
+                <Button fx:id="btnDashboard" text="Dashboard" styleClass="menu-btn active">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnEmployees" text="Employees" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnDepartments" text="Departments" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnDesignations" text="Designations" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnEvaluators" text="Evaluators" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnTasks" text="Tasks" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnUsers" text="Users" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnReports" text="Reports" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnSettings" text="Settings" styleClass="menu-btn">
+                    <padding>
+                        <Insets left="15" top="12" bottom="12" right="15"/>
+                    </padding>
+                </Button>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Cookies Notice -->
+            <VBox styleClass="cookies-notice" spacing="10">
+                <padding>
+                    <Insets left="15" right="15" top="15" bottom="15"/>
+                </padding>
+                <Label text="Cookie Notice" styleClass="notice-title"/>
+                <Text text="This site uses cookies to help personalise content, tailor your experience and to keep you logged in if you register."
+                      styleClass="notice-text" wrappingWidth="200"/>
+                <HBox spacing="10">
+                    <Button text="Accept" styleClass="accept-btn">
+                        <padding>
+                            <Insets left="10" right="10" top="5" bottom="5"/>
+                        </padding>
+                    </Button>
+                    <Button text="Learn more..." styleClass="learn-btn">
+                        <padding>
+                            <Insets left="10" right="10" top="5" bottom="5"/>
+                        </padding>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane" hbarPolicy="NEVER">
+            <VBox styleClass="content-area" spacing="20">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Welcome Section -->
+                <VBox spacing="5">
+                    <Label text="Admin Dashboard" styleClass="dashboard-title">
+                        <font>
+                            <Font name="Arial" size="32" />
+                        </font>
+                    </Label>
+                    <Label text="Welcome back! Here's what's happening with your system today."
+                           styleClass="dashboard-subtitle"/>
+                </VBox>
+
+                <!-- Stats Cards - Row 1 -->
+                <HBox spacing="20" alignment="TOP_CENTER">
+                    <!-- Total Employees Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL EMPLOYEES" styleClass="stat-title"/>
+                        <Label text="125" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="+12% this month" styleClass="stat-trend positive"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="View" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Total Departments Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL DEPARTMENTS" styleClass="stat-title"/>
+                        <Label text="8" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="+1 new" styleClass="stat-trend positive"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Manage" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Total Users Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL USERS" styleClass="stat-title"/>
+                        <Label text="45" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="+3 this week" styleClass="stat-trend positive"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Manage" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Stats Cards - Row 2 -->
+                <HBox spacing="20" alignment="TOP_CENTER">
+                    <!-- Total Evaluators Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL EVALUATORS" styleClass="stat-title"/>
+                        <Label text="15" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Active: 12" styleClass="stat-trend"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="View" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Total Designations Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL DESIGNATIONS" styleClass="stat-title"/>
+                        <Label text="24" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="All active" styleClass="stat-trend"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Manage" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Total Tasks Card -->
+                    <VBox styleClass="stat-card" spacing="10" prefWidth="300" prefHeight="150">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="TOTAL TASKS" styleClass="stat-title"/>
+                        <Label text="156" styleClass="stat-number"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Pending: 23" styleClass="stat-trend negative"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="View" styleClass="stat-btn">
+                                <padding>
+                                    <Insets left="15" right="15" top="5" bottom="5"/>
+                                </padding>
+                            </Button>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Quick Actions Section -->
+                <VBox spacing="15">
+                    <Label text="Quick Actions" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Button fx:id="btnAddEmployee" text="Add Employee" styleClass="action-btn">
+                            <padding>
+                                <Insets top="10" bottom="10" left="20" right="20"/>
+                            </padding>
+                        </Button>
+                        <Button fx:id="btnCreateDepartment" text="Create Department" styleClass="action-btn">
+                            <padding>
+                                <Insets top="10" bottom="10" left="20" right="20"/>
+                            </padding>
+                        </Button>
+                        <Button fx:id="btnAddEvaluator" text="Add Evaluator" styleClass="action-btn">
+                            <padding>
+                                <Insets top="10" bottom="10" left="20" right="20"/>
+                            </padding>
+                        </Button>
+                        <Button fx:id="btnGenerateReport" text="Generate Report" styleClass="action-btn">
+                            <padding>
+                                <Insets top="10" bottom="10" left="20" right="20"/>
+                            </padding>
+                        </Button>
+                        <Button fx:id="btnSystemSettings" text="System Settings" styleClass="action-btn">
+                            <padding>
+                                <Insets top="10" bottom="10" left="20" right="20"/>
+                            </padding>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <!-- Recent Activity -->
+                <VBox spacing="15">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Recent Activity" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="View All" styleClass="view-all-btn">
+                            <padding>
+                                <Insets left="10" right="10" top="5" bottom="5"/>
+                            </padding>
+                        </Button>
+                    </HBox>
+
+                    <TableView fx:id="activityTable" styleClass="activity-table" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="colTime" text="Time" prefWidth="150"/>
+                            <TableColumn fx:id="colActivity" text="Activity" prefWidth="300"/>
+                            <TableColumn fx:id="colUser" text="User" prefWidth="150"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM BAR -->
+    <bottom>
+        <HBox styleClass="bottom-bar" prefHeight="50" alignment="CENTER" spacing="20">
+            <padding>
+                <Insets left="20" right="20"/>
+            </padding>
+            <Label text="© 2024 Employee Management System. All rights reserved." styleClass="footer-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="System Status: Online" styleClass="status-indicator online"/>
+            <Button text="Help" styleClass="help-btn">
+                <padding>
+                    <Insets left="10" right="10" top="5" bottom="5"/>
+                </padding>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #cc46cf;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.hrdboard">
+
+    <!-- ==================== SIDEBAR (SAME AS ADMIN) ==================== -->
+    <left>
+        <HBox spacing="0" style="-fx-background-color: #cc46cf; -fx-background-radius: 20px;" VBox.vgrow="ALWAYS">
+
+            <!-- LEFT: ICON BAR (60px) -->
+            <VBox prefHeight="775.0" prefWidth="46.0" spacing="20" style="-fx-background-color: #cf8cca; -fx-padding: 20 0 30 0; -fx-border-radius: 20px; -fx-background-radius: 0 20 20 0;" VBox.vgrow="ALWAYS">
+
+                <Button fx:id="homeIconBtn" style="-fx-background-color: transparent; -fx-font-size: 24px; -fx-cursor: hand; -fx-padding: 10; -fx-text-fill: #422b4a;" text="🏠" />
+
+                <Separator style="-fx-background-color: rgba(255,255,255,0.2); -fx-padding: 0 10;" />
+
+                <Button fx:id="iconEmployee" onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-text-fill: #422b4a; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="👥" />
+                <Button fx:id="iconAttendance" onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="⏰" textFill="#d5e12b" />
+                <Button fx:id="iconReports" onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="📋" textFill="#4d47a9" />
+                <Button fx:id="iconPayroll" onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="💰" textFill="#736215" />
+                <Button fx:id="iconTerminated" onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="📊" textFill="#8c1616" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: rgba(255,255,255,0.6); -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="🚪" />
+                <HBox.margin>
+                    <Insets top="80.0" />
+                </HBox.margin>
+            </VBox>
+
+            <!-- RIGHT: TEXT BAR (220px) -->
+            <VBox prefHeight="801.0" prefWidth="220.0" spacing="5" style="-fx-background-color: #cc46cf; -fx-padding: 20 0 30 0; -fx-background-radius: 0 20 20 0;" stylesheets="@../../../styles/hr.css" VBox.vgrow="ALWAYS">
+
+                <Label prefHeight="46.0" prefWidth="215.0" text="WorkHub" textFill="WHITE" translateX="40.0">
+                    <font><Font name="System Bold" size="31.0" /></font>
+                </Label>
+
+                <ImageView fitHeight="96.0" fitWidth="157.0" pickOnBounds="true" preserveRatio="true" translateX="-80.0" translateY="-70.0">
+                    <Image url="@emplogo.png" />
+                </ImageView>
+
+                <Label fx:id="dashboardLabel" onMouseClicked="#showDashboard" prefHeight="42.0" prefWidth="194.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Dashboard" translateY="-50.0">
+                    <padding><Insets bottom="15" left="15" /></padding>
+                    <font><Font size="20.0" /></font>
+                </Label>
+
+                <Separator prefHeight="0.0" prefWidth="219.0" style="-fx-background-color: rgba(255,255,255,0.2);" translateY="-45.0" />
+
+                <Button fx:id="btnEmployee" onAction="#handleMenuClick" prefHeight="70.0" prefWidth="232.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Employee" translateY="-40.0" />
+                <Button fx:id="btnAttendance" onAction="#handleMenuClick" prefHeight="50.0" prefWidth="251.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Attendance History" translateY="-40.0" />
+                <Button fx:id="btnReports" onAction="#handleMenuClick" prefHeight="67.0" prefWidth="244.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Reports" translateY="-40.0" />
+                <Button fx:id="btnPayroll" onAction="#handleMenuClick" prefHeight="52.0" prefWidth="246.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Payroll Process" translateY="-40.0" />
+                <Button fx:id="btnTerminated" onAction="#handleMenuClick" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Terminated Employee" translateY="-40.0" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text=" Logout" />
+            </VBox>
+        </HBox>
+    </left>
+
+    <!-- ==================== MAIN CONTENT WITH PERSISTENT TOP BAR ==================== -->
+    <center>
+        <VBox VBox.vgrow="ALWAYS">
+
+            <!-- PERSISTENT TOP BAR (Always visible) -->
+            <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-background-color: #f1bff2; -fx-padding: 10 30; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;">
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox fx:id="profileBox" alignment="CENTER" spacing="10" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-padding: 5 10; -fx-background-radius: 25;">
+                    <ImageView fx:id="hrImageView" fitHeight="45" fitWidth="45" preserveRatio="true">
+                        <clip><Circle centerX="22.5" centerY="22.5" radius="22.5" /></clip>
+                    </ImageView>
+
+                    <VBox spacing="2">
+                        <Label fx:id="hrNameLabel" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-text-fill: #333;" text="HR User" />
+                        <Label fx:id="hrRoleLabel" style="-fx-font-size: 11; -fx-opacity: 0.7; -fx-text-fill: #666;" text="Human Resources" />
+                    </VBox>
+
+                    <Button style="-fx-background-color: transparent; -fx-text-fill: #9b59b6; -fx-font-size: 12; -fx-cursor: hand; -fx-font-weight: bold;" text="▼" />
+                </HBox>
+            </HBox>
+
+            <!-- SCROLLABLE CONTENT AREA -->
+            <ScrollPane fx:id="contentarea" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #f1bff2;" VBox.vgrow="ALWAYS">
+                <VBox fx:id="dash" spacing="20" style="-fx-background-color: #f1bff2;" stylesheets="@../../../styles/workReport.css">
+                    <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="40.0" />
+                    </padding>
+
+                    <!-- Welcome Card -->
+                    <HBox maxHeight="170.0" minHeight="100.0" prefHeight="170.0" spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                        <padding><Insets bottom="20" left="25" right="25" top="20" /></padding>
+
+                        <VBox spacing="10">
+                            <Label fx:id="greetingLabel" style="-fx-font-size: 35; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Good Morning HR" />
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="You've got 7 new applications. It's a lot of work for today." />
+                            <Label fx:id="dateLabel" prefHeight="18.0" prefWidth="267.0" style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;" text="Today is " />
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <ImageView fitHeight="236.0" fitWidth="240.0" preserveRatio="true">
+                            <Image url="@hrimg.png" />
+                            <HBox.margin>
+                                <Insets top="-50.0" />
+                            </HBox.margin>
+                        </ImageView>
+                  <VBox.margin>
+                     <Insets top="30.0" />
+                  </VBox.margin>
+                    </HBox>
+
+                    <!-- You Need to Hire Section -->
+                    <VBox prefHeight="126.0" prefWidth="871.0" spacing="10">
+
+
+                        <HBox spacing="15">
+                            <VBox prefHeight="115.0" prefWidth="193.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-alignment: CENTER; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 1);" HBox.hgrow="ALWAYS">
+                                <ImageView fitHeight="40" fitWidth="40"><Image url="@dept.png" /></ImageView>
+                                <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Departments" />
+                                <Label fx:id="deptCount" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12;" text="0 Depts" />
+                            </VBox>
+
+                            <VBox prefHeight="115.0" prefWidth="160.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-alignment: CENTER; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 1);" HBox.hgrow="ALWAYS">
+                                <ImageView fitHeight="40" fitWidth="40"><Image url="@adminpf.png" /></ImageView>
+                                <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Roles" />
+                                <Label fx:id="roleCount" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12;" text="0 Roles" />
+                            </VBox>
+
+                            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-alignment: CENTER; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 1);" HBox.hgrow="ALWAYS">
+                                <ImageView fitHeight="40" fitWidth="40"><Image url="@leave.png" /></ImageView>
+                                <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Leave Report" />
+                                <Label fx:id="reportCount" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12;" text="0 Pending" />
+                            </VBox>
+
+                            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-alignment: CENTER; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 1);" HBox.hgrow="ALWAYS">
+                                <ImageView fitHeight="40" fitWidth="40"><Image url="@report.png" /></ImageView>
+                                <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Work Report" />
+                                <Label fx:id="workReportCount" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12;" text="0 Pending" />
+                            </VBox>
+                     <VBox.margin>
+                        <Insets top="30.0" />
+                     </VBox.margin>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Pie Chart -->
+                    <VBox spacing="10">
+
+                        <VBox fx:id="departmentPieChartContainer" style=" -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                            <!-- Pie chart will be dynamically added here -->
+                        </VBox>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

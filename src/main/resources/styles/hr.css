@@ -1,0 +1,85 @@
+/* Sidebar Menu Button Styles - Text Only */
+.sidebar-menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10 15;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+}
+
+/* Hover Effect - ONLY background changes, keep everything else */
+.sidebar-menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+}
+
+/* Active State */
+.sidebar-menu-btn.active {
+    -fx-background-color: #8e24aa;
+    -fx-text-fill: #fffd89;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: white;
+    -fx-border-width: 0 4px 0 0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+
+
+
+/* Welcome */
+.welcome-card {
+    -fx-background-color: linear-gradient(to right,   #cc46cf,#5a6bff);
+    -fx-padding: 25;
+    -fx-background-radius: 18;
+    -fx-alignment: center-left;
+}
+
+.welcome-card-hr{
+
+-fx-background-color: linear-gradient(to right,   #cc46cf,#4ca85d);
+    -fx-padding: 25;
+    -fx-background-radius: 18;
+    -fx-alignment: center-left;
+}
+
+.welcome-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.welcome-sub {
+    -fx-text-fill: #e6e8ff;
+}
+
+.welcome-btn {
+    -fx-background-color: white;
+    -fx-text-fill: #5a6bff;
+    -fx-background-radius: 10;
+}
+
+/* Hire Cards */
+.hire-card {
+    -fx-background-color: white;
+    -fx-padding: 15;
+    -fx-spacing: 8;
+    -fx-alignment: center;
+    -fx-pref-width: 150;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 4);
+}
+
+.muted {
+    -fx-text-fill: #8a8a8a;
+}
+
+/* Table */

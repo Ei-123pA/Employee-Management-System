@@ -1,0 +1,228 @@
+.root {
+    -fx-background-color: #f5f7fa;
+}
+
+/* STAT LABEL */
+.stat-label {
+    -fx-text-fill: #16a085;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* TABLE */
+.table-view {
+   -fx-background-color: white;
+       -fx-border-color: #dcdde1;
+       -fx-border-radius: 5;
+       -fx-background-radius: 5;
+}
+
+.table-view .column-header{
+    -fx-background-color:  #cc46cf;
+
+}
+
+.table-view .column-header {
+
+    -fx-border-color: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+        -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #d0d0d0 transparent ;
+    -fx-padding: 18 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Rows */
+.table-row-cell {
+    -fx-border-color: transparent transparent #ecf0f1 transparent;
+
+}
+
+
+/* Cells */
+.table-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ================= STATUS COLORS ================= */
+
+
+.table-view .column-header .label {
+    -fx-padding: 20 0 20 0; /* top right bottom left */
+    -fx-alignment: CENTER;     /* center the text */
+}
+
+/* ================= ACTION BUTTON ================= */
+
+
+.table-cell {
+    -fx-text-overrun: clip;
+    -fx-wrap-text: false;
+}
+
+/* Header (ခေါင်းစီး) center */
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+/* Row cell text center */
+.table-cell {
+-fx-padding: 13 0;
+    -fx-alignment: CENTER;
+     -fx-border-color: transparent transparent transparent transparent;
+}
+
+.table-view .column-header-background {
+      /*.table-row-cell:odd {
+            -fx-background-color: #d8c5d9;
+        } သင်လိုချင်တဲ့ color */
+}
+
+
+
+.table-row-cell:selected {
+    -fx-background-color: #dff9fb;
+}
+
+
+/* Remove the chart background and border */
+.chart-content {
+    -fx-padding: 10px;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+/* Style for the first wave (the darker one) */
+.default-color0.chart-series-area-fill {
+    -fx-fill: rgba(52, 152, 219, 0.7); /* Deep Sky Blue with opacity */
+}
+.default-color0.chart-series-area-line {
+    -fx-stroke: #2980b9;
+    -fx-stroke-width: 2px;
+}
+
+/* Style for the second wave (the lighter, background one) */
+.default-color1.chart-series-area-fill {
+    -fx-fill: rgba(52, 152, 219, 0.3); /* Lighter opacity */
+}
+.default-color1.chart-series-area-line {
+    -fx-stroke: transparent;
+}
+
+/* Style the symbols (dots) on the line */
+.chart-line-symbol {
+    -fx-background-color: #2c3e50, white;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 10px;
+    -fx-padding: 5px;
+}
+
+/* အပေါ်ကနေ အောက်ကို မှိန်သွားတဲ့ Gradient */
+.chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom,
+        rgba(3, 169, 244, 0.5),
+        rgba(3, 169, 244, 0.05));
+}
+
+/* ထိပ်က လိုင်းကို ပိုထင်ရှားအောင် လုပ်မယ် */
+.chart-series-area-line {
+    -fx-stroke: #03a9f4;
+    -fx-stroke-width: 3px;
+}
+
+/* Point အဝိုင်းလေးတွေကို ဖြုတ်ချင်ရင် (သို့) သေးချင်ရင် */
+.chart-line-symbol {
+    -fx-background-color: #03a9f4, white;
+    -fx-background-radius: 5px;
+    -fx-padding: 0px;
+}
+
+
+
+
+/* DatePicker Container */
+.premium-datepicker {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);
+}
+
+/* Mouse တင်လိုက်ရင် အနားသတ် အရောင်ပြောင်းမယ် */
+.premium-datepicker:hover {
+    -fx-border-color: #9c27b0; /* Table header က ခရမ်းရောင်နဲ့ လိုက်အောင် */
+}
+
+/* Focus ဖြစ်တဲ့အချိန် (Glow Effect) */
+.premium-datepicker:focused {
+    -fx-background-color: white;
+    -fx-border-color: #00b7ff; /* သင်သုံးထားတဲ့ အပြာရောင် */
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 183, 255, 0.2), 15, 0, 0, 0);
+}
+
+/* Calendar Button (ညာဘက်က icon လေး) */
+.premium-datepicker .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 12 12 0;
+    -fx-text-fill:white;
+}
+
+.premium-datepicker .button:hover {
+    -fx-background-color: #f3e5f5;
+     /* Light purple hover */
+}
+
+/* Icon (အထဲက ပြက္ခဒိန်ပုံလေး) */
+.premium-datepicker .button .date-picker-icon {
+    -fx-fill: #9c27b0; /* Icon ကို ခရမ်းရောင် ပြောင်းလိုက်မယ် */
+}
+
+/* Date Text */
+.premium-datepicker .date-picker-display-node {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 10 5 10 5;
+}
+
+
+.date-picker-popup {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 10);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #9c27b0; /* Header ခရမ်းရောင် */
+    -fx-background-radius: 10 10 0 0;
+}
+
+.date-picker-popup .day-name, .date-picker-popup .week-number {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: #00b7ff;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #00b7ff;
+    -fx-text-fill: white;
+}

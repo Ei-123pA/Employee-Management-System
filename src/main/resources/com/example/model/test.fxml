@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<HBox prefHeight="720.0" prefWidth="1200.0" style="-fx-background-color:#1a1a2b;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" >
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <VBox prefWidth="260" style="-fx-background-color:#0f0f1a; -fx-padding:30 20;">
+        <children>
+
+            <Label fx:id="userName" style="-fx-text-fill:white; -fx-font-weight:bold;" text="Zarss">
+                <font><Font size="28" /></font>
+            </Label>
+
+            <HBox spacing="15" style="-fx-background-color:#16213e; -fx-padding:15; -fx-background-radius:10;">
+                <children>
+                    <Circle fill="#c4c4c4" radius="25" />
+                    <VBox>
+                        <Label fx:id="userRole" style="-fx-text-fill:white; -fx-font-weight:bold;" text="Mark Johnson" />
+                        <Label fx:id="email" style="-fx-text-fill:#80809e;" text="Welcome Back" />
+                    </VBox>
+                </children>
+            </HBox>
+
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label style="-fx-text-fill:#80809e;" text="MAIN MENU">
+                    <VBox.margin><Insets top="20" /></VBox.margin>
+                </Label>
+
+                <Label style="-fx-text-fill:white;" text="✓  Mark Attendance" />
+                <Label style="-fx-text-fill:#80809e;" text="💳  Payments" />
+                <Label style="-fx-text-fill:#80809e;" text="🛒  Orders" />
+                <Label style="-fx-text-fill:#80809e;" text="📈  Statistics" />
+            </VBox>
+
+            <Label style="-fx-text-fill:#80809e;" text="🚪  Logout" />
+
+        </children>
+    </VBox>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <VBox spacing="20" style="-fx-background-color:white; -fx-padding:30;" HBox.hgrow="ALWAYS">
+
+        <Label style="-fx-text-fill:#0f0f1a;" text="Add Attendance Record">
+            <font><Font size="30" /></font>
+        </Label>
+
+        <!-- ================= ATTENDANCE FORM ================= -->
+        <VBox spacing="20" style="-fx-background-color:#16213e; -fx-padding:20;">
+
+            <HBox spacing="10">
+                <Label style="-fx-text-fill:white; -fx-font-weight:bold;" text="Today is" />
+                <Text fx:id="dayText" fill="white" />
+            </HBox>
+
+            <HBox spacing="60">
+                <HBox spacing="10">
+                    <Label style="-fx-text-fill:white;" text="Date" />
+                </HBox>
+                <TextField fx:id="date" prefHeight="26.0" prefWidth="250.0" style="-fx-background-color:#1a1a2b; -fx-text-fill:white;" />
+
+                <HBox spacing="10" />
+                <Label style="-fx-text-fill:white;" text="Status" />
+                <ComboBox fx:id="status" prefHeight="26.0" prefWidth="358.0" style="-fx-background-color: #1a1a2b;" />
+            </HBox>
+
+            <HBox spacing="60">
+                <HBox spacing="10">
+                    <Label style="-fx-text-fill:white;" text="Check In Time" />
+                    <TextField fx:id="chkin" prefHeight="26.0" prefWidth="228.0" style="-fx-background-color:#1a1a2b; -fx-text-fill:white;" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label style="-fx-text-fill:white;" text="Check Out Time" />
+                </HBox>
+                <TextField fx:id="chkout" prefHeight="26.0" prefWidth="308.0" style="-fx-background-color:#1a1a2b; -fx-text-fill:white;" />
+            </HBox>
+
+            <!-- ================= CHECK IN / OUT ================= -->
+            <HBox alignment="CENTER" spacing="40">
+
+                <Button fx:id="btnCheckIn" onAction="#handleCheckIn" prefHeight="40.0" prefWidth="206.0" style="-fx-background-color:#20c997; -fx-text-fill:white;" text="Check In" />
+
+                <VBox alignment="CENTER" spacing="8" />
+
+                <VBox alignment="CENTER" spacing="8">
+
+
+                    <Button fx:id="btnCheckOut" disable="true" onAction="#handleCheckOut" prefHeight="43.0" prefWidth="173.0" style="-fx-background-color:#dc3545; -fx-text-fill:white;" text="Check Out" />
+                    <!--                    onAction="#handleCheckOut"-->
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+        <!-- ================= END FORM ================= -->
+
+        <!-- ================= TABLE HEADER ================= -->
+        <HBox style="-fx-background-color:#0f0f1a; -fx-padding:10;">
+            <children>
+                <Label prefWidth="150" style="-fx-text-fill:#80809e;" text="ID" />
+                <Label prefWidth="120" style="-fx-text-fill:#80809e;" text="Date" />
+                <Label prefWidth="120" style="-fx-text-fill:#80809e;" text="Check In" />
+                <Label prefWidth="120" style="-fx-text-fill:#80809e;" text="Check Out" />
+                <Label prefWidth="120" style="-fx-text-fill:#80809e;" text="Status" />
+            </children>
+        </HBox>
+
+        <!-- ================= HISTORY LIST ================= -->
+        <VBox fx:id="attendanceVBox" spacing="5" style="-fx-background-color:#16213e;" />
+
+        <VBox VBox.vgrow="ALWAYS" />
+
+    </VBox>
+</HBox>

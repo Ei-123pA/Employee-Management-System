@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="588.0" prefWidth="710.0" style="-fx-background-color: #f3f6fb;" stylesheets="@../../../styles/mail.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.emailboxcon">
+
+    <!-- Main Card -->
+    <center>
+        <VBox maxWidth="720" prefHeight="478.0" prefWidth="668.0" spacing="0" style="-fx-background-color: white; -fx-background-radius: 6;">
+            <padding>
+                <Insets bottom="0" left="0" right="0" top="0" />
+            </padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #3a3a3a; -fx-background-radius: 6 6 0 0;">
+                <padding>
+                    <Insets bottom="12" left="16" right="16" top="12" />
+                </padding>
+                <Label text="New Message" textFill="WHITE">
+                    <font>
+                        <Font size="14" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button style="-fx-background-color: transparent; -fx-text-fill: white;" text="✕" />
+            </HBox>
+
+            <!-- Content -->
+            <VBox spacing="10">
+                <padding>
+                    <Insets bottom="16" left="20" right="20" top="16" />
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="field-label" text="From" />
+                    <TextField fx:id="formField" HBox.hgrow="ALWAYS" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="field-label" text="To" />
+                    <TextField fx:id="toField" HBox.hgrow="ALWAYS" />
+                </HBox>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Subject :">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Text>
+
+                <TextArea fx:id="text" prefRowCount="10" promptText="Hello There!  Hope you are doing fine!  Lorem ipsum dolor sit amet, consectetur adipiscing elit..." stylesheets="@../../../styles/mail.css" wrapText="true" />
+            </VBox>
+
+            <!-- Footer -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-width: 1 0 0 0;">
+                <padding>
+                    <Insets bottom="10" left="16" right="16" top="10" />
+                </padding>
+
+                <Button onMouseClicked="#sendFun" prefHeight="40.0" prefWidth="91.0" style="-fx-background-color: #1a73e8; -fx-text-fill: white;" text="Send" />
+            </HBox>
+
+             <Region />
+
+        </VBox>
+    </center>
+
+</BorderPane>

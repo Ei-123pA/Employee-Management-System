@@ -1,0 +1,21 @@
+/* Make ScrollPane completely transparent */
+.scroll-pane,
+.scroll-pane .viewport,
+.scroll-pane .content,
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal,
+.scroll-pane .corner {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Make the container inside transparent */
+.scroll-pane .viewport .content {
+    -fx-background-color: transparent;
+}
+
+/* Remove any default background */
+.scroll-pane:focused .viewport {
+    -fx-background-color: transparent;
+}

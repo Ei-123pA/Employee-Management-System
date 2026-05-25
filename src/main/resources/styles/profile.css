@@ -1,0 +1,77 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.hyperlink {
+    -fx-text-fill: #4F46E5;
+}
+
+.label {
+    -fx-font-size: 14px;
+}
+
+
+/* theme.css */
+
+/* Root AnchorPane */
+.anchor-pane {
+    -fx-background-color: #F6F7FB;
+}
+
+/* Cover Section */
+.stack-pane {
+    -fx-background-color: transparent;
+}
+
+.stack-pane > .button {
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-text-fill: white;
+    -fx-padding: 8 12 8 12;
+}
+
+/* Profile Header */
+.hbox.profile-header {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-alignment: center-left;
+}
+
+/* User Info */
+.label.username {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.label.subtitle {
+    -fx-text-fill: #666;
+}
+
+.label.location {
+    -fx-text-fill: #888;
+}
+
+/* Settings Rows */
+.vbox.settings {
+    -fx-spacing: 1;
+    -fx-padding: 20;
+}
+
+.hbox.settings-row {
+    -fx-background-color: white;
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
+    -fx-padding: 15;
+}
+
+/* Hyperlinks */
+.hyperlink {
+    -fx-text-fill: #1a73e8;
+}
+
+.anchor-pane-rounded {
+    -fx-background-color: #ffffff;    /* Background color */
+    -fx-background-radius: 20;        /* Corner radius */
+    -fx-border-radius: 20;            /* Match radius for border */
+    -fx-border-color: #cccccc;        /* Optional border color */
+    -fx-border-width: 2;              /* Optional border thickness */
+}

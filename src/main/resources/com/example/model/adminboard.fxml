@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #cc46cf;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.admincon">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <left>
+        <HBox spacing="0" style="-fx-background-color: #cc46cf; -fx-background-radius: 20px;" VBox.vgrow="ALWAYS">
+
+            <!-- LEFT: ICON BAR (60px) -->
+            <VBox prefHeight="775.0" prefWidth="46.0" spacing="20" style="-fx-background-color: #cf8cca; -fx-padding: 20 0 30 0; -fx-border-radius: 20px; -fx-background-radius: 0 20 20 0;" VBox.vgrow="ALWAYS">
+
+                <!-- Logo Icon -->
+                <Button fx:id="homeIconBtn" style="-fx-background-color: transparent; -fx-font-size: 24px; -fx-cursor: hand; -fx-padding: 10; -fx-text-fill: #422b4a;" text="🏠" />
+
+                <Separator style="-fx-background-color: rgba(255,255,255,0.2); -fx-padding: 0 10;">
+               <VBox.margin>
+                  <Insets top="-5.0" />
+               </VBox.margin></Separator>
+
+                <!-- Menu Icons -->
+                <Button onAction="#handleMenuClick" prefHeight="31.0" prefWidth="39.0" style="-fx-background-color: transparent; -fx-text-fill: #422b4a; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="✔">
+               <VBox.margin>
+                  <Insets top="-5.0" />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" prefHeight="64.0" prefWidth="39.0" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="👥" textFill="#40633f">
+               <VBox.margin>
+                  <Insets top="-16.0" />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="🏢" textFill="#4d47a9">
+               <VBox.margin>
+                  <Insets top="-16.0" />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="📋" textFill="#d5e12b">
+               <VBox.margin>
+                  <Insets top="-16.0" />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" prefHeight="30.0" prefWidth="39.0" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="⚠" textFill="#8c1616" translateY="-5.0">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="⏰">
+               <VBox.margin>
+                  <Insets top="-15.0" />
+               </VBox.margin></Button>
+
+                <Button onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="💰" textFill="#736215">
+               <VBox.margin>
+                  <Insets top="-15.0" />
+               </VBox.margin></Button>
+            <Button onAction="#handleMenuClick" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="🌴" textFill="#732416" translateY="-10.0" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Logout Icon -->
+                <Button onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: rgba(255,255,255,0.6); -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 10;" text="🚪" />
+            <HBox.margin>
+               <Insets top="85.0" />
+            </HBox.margin>
+            </VBox>
+
+            <!-- RIGHT: TEXT BAR (200px) -->
+            <VBox prefHeight="801.0" prefWidth="219.0" spacing="5" style="-fx-background-color: #cc46cf; -fx-padding: 20 0 30 0; -fx-background-radius: 0 20 20 0;" stylesheets="@../../../styles/admin.css" VBox.vgrow="ALWAYS">
+                <Label prefHeight="46.0" prefWidth="215.0" text="WorkHub" textFill="WHITE" translateX="40.0">
+                    <font>
+                        <Font name="System Bold" size="31.0" />
+                    </font>
+                </Label>
+            <ImageView fitHeight="96.0" fitWidth="157.0" pickOnBounds="true" preserveRatio="true" translateX="-80.0" translateY="-70.0">
+               <image>
+                  <Image url="@emplogo.png" />
+               </image>
+            </ImageView>
+
+                <!-- Brand -->
+                <Label fx:id="dashboardLabel" prefHeight="42.0" prefWidth="194.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Dashboard" translateY="-50.0">
+                    <padding>
+                        <Insets bottom="15" left="15" />
+                    </padding>
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+
+                <Separator prefHeight="0.0" prefWidth="219.0" style="-fx-background-color: rgba(255,255,255,0.2);" translateY="-45.0" />
+
+                <!-- Menu Texts -->
+                <Button fx:id="rgapprove" onAction="#handleMenuClick" prefHeight="50.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" styleClass="sidebar-menu-btn" text="Registration Approve" translateY="-40.0" />
+
+                <Button fx:id="btnEmployees" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" styleClass="sidebar-menu-btn" text="Employees History" translateY="-40.0" />
+
+                <Button fx:id="btnDepartments" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Departments" translateY="-40.0" />
+
+                <Button fx:id="btnReports" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Reports" translateY="-40.0" />
+
+                <Button fx:id="tmEmp" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Terminated Employees" translateY="-40.0" />
+
+                <Button fx:id="tmEmp1" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Attendance History" translateY="-40.0" />
+
+                <Button fx:id="tmEmp2" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Salary History" translateY="-40.0" />
+
+                <Button fx:id="btnLeaveTypes" onAction="#handleMenuClick" prefHeight="49.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold;" text="Leave Types" translateY="-40.0" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Logout Text -->
+                <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 14px; -fx-padding: 10 15; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text=" Logout" />
+            </VBox>
+        </HBox>
+    </left>
+
+    <!-- ==================== MAIN CONTENT (with Search Bar & Profile inside) ==================== -->
+    <center>
+        <ScrollPane fx:id="contentarea" fitToWidth="true" hbarPolicy="NEVER" maxHeight="800.0" minHeight="800.0" prefHeight="800.0" style="-fx-background-color: #f1bff2;">
+            <VBox fx:id="dash" prefWidth="1034.0" spacing="20" style="-fx-background-color: #f1bff2;" stylesheets="@../../../styles/admin.css">
+                <padding>
+                    <Insets bottom="30" left="30" right="30" top="30" />
+                </padding>
+
+                <!-- TOP BAR (Search + Profile) inside Center Area -->
+                <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: transparent; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 1);">
+
+
+                    <!-- Admin Profile -->
+
+                </HBox>
+
+                <!-- Need to Hire -->
+                <VBox spacing="10">
+                    <HBox spacing="15" />
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

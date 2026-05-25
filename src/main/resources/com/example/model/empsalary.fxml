@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650" prefWidth="1000" style="-fx-background-color: transparent; -fx-background: transparent;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.empsalary">
+
+    <!-- TOP SECTION -->
+    <top>
+        <VBox spacing="15">
+            <padding>
+                <Insets bottom="10" left="30" right="30" top="20" />
+            </padding>
+
+            <VBox style="-fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 5);">
+                <padding>
+                    <Insets bottom="20" left="25" right="25" top="20" />
+                </padding>
+
+                <VBox spacing="15">
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <HBox alignment="CENTER" spacing="10">
+                            <Label text="💵" textFill="#1e40af">
+                                <font>
+                                    <Font size="32.0" />
+                                </font>
+                            </Label>
+                            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e40af;" text="My Salary" />
+                        </HBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <HBox alignment="CENTER" spacing="8" style="-fx-background-color: #f3f4f6; -fx-background-radius: 30; -fx-padding: 5 18 5 18;">
+                            <Label style="-fx-font-size: 14px; -fx-text-fill: #6b7280;" text="🔍" />
+                            <TextField fx:id="txtFilter" prefWidth="260" promptText="Search by date, month, year or status..." style="-fx-background-color: transparent; -fx-font-size: 13px; -fx-padding: 8 0 8 0; -fx-text-fill: #1f2937; -fx-border-color: transparent;" />
+                        </HBox>
+                    </HBox>
+
+                    <Label fx:id="lblRecordCount" style="-fx-text-fill: #6b7280; -fx-font-size: 12px;" />
+                </VBox>
+            </VBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER SECTION - FIXED: Fully Transparent -->
+    <center>
+        <ScrollPane fitToWidth="true" prefHeight="328.0" prefWidth="1000.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" stylesheets="@../../../styles/scrollpane-transparent.css">
+
+                <Region style="-fx-background-color: transparent;" />
+
+            <VBox fx:id="salaryCardsContainer" spacing="15" style="-fx-background-color: transparent; -fx-background: transparent;">
+                <padding>
+                    <Insets bottom="20" left="30" right="30" top="20" />
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

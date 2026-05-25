@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane fx:id="root" prefHeight="600" prefWidth="800" style="-fx-background-radius: 50;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.LoginCon">
+
+    <HBox prefHeight="600" prefWidth="800" style="-fx-background-color: white;">
+        <children>
+            <!-- LEFT SIDE - IMAGE SECTION -->
+            <VBox alignment="CENTER" prefHeight="550.0" prefWidth="623.0" style="-fx-background-color: white;">
+                <children>
+                    <ImageView fitHeight="598.0" fitWidth="342.0" pickOnBounds="true" preserveRatio="true" translateX="80.0">
+
+                            <Image url="@login.png" />
+
+                    </ImageView>
+                </children>
+            </VBox>
+
+            <!-- RIGHT SIDE - LOGIN FORM -->
+            <VBox alignment="TOP_CENTER" prefWidth="450.0" spacing="20" style="-fx-background-color: white; -fx-padding: 50 40 40 40;">
+                <children>
+                    <Label prefHeight="40.0" prefWidth="279.0" text="Login To Your Account" textFill="#cc46cf" translateX="-100.0">
+                        <font>
+                            <Font name="System Bold" size="25.0" />
+                        </font>
+                    </Label>
+
+                    <!-- Form Fields -->
+                    <VBox spacing="15.0" translateX="100.0" translateY="40.0" VBox.vgrow="NEVER">
+                        <children>
+                            <!-- Role ComboBox -->
+                            <StackPane>
+                                <ComboBox fx:id="roleComboBox" minWidth="400.0" prefHeight="44.0" prefWidth="350.0" promptText="Select Role" style="-fx-background-color: #f8f9fc; -fx-border-color: #cc8bd9; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 10; -fx-font-size: 13px; -fx-prompt-text-fill: #c0c8d4;" />
+                                <HBox alignment="CENTER_LEFT" maxHeight="15.0" minHeight="15.0" prefHeight="15.0" prefWidth="234.0" style="-fx-padding: 0 0 0 12; -fx-mouse-transparent: true;" translateY="-30.0">
+                                    <Label style="-fx-background-color: white; -fx-mouse-transparent: true;" text="Role" textFill="#9248a1" translateY="7.0">
+                                        <font>
+                                            <Font name="System Bold" size="18.0" />
+                                        </font>
+                                    </Label>
+                                </HBox>
+                                <VBox.margin>
+                                    <Insets bottom="10.0" />
+                                </VBox.margin>
+                            </StackPane>
+
+                            <!-- Username TextField -->
+                            <StackPane>
+                                <TextField fx:id="usernameField" prefHeight="44.0" prefWidth="320.0" promptText="Enter User Name" style="-fx-background-color: #f8f9fc; -fx-border-color: #cc8bd9; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 10; -fx-font-size: 13px; -fx-prompt-text-fill: #c0c8d4;" />
+                                <HBox alignment="CENTER_LEFT" maxHeight="15.0" minHeight="15.0" prefHeight="15.0" style="-fx-padding: 0 0 0 12; -fx-mouse-transparent: true;" translateY="-30.0">
+                                    <Label style="-fx-background-color: white; -fx-mouse-transparent: true;" text="UserName" textFill="#9248a1" translateY="7.0">
+                                        <font>
+                                            <Font name="System Bold" size="18.0" />
+                                        </font>
+                                    </Label>
+                                </HBox>
+                                <VBox.margin>
+                                    <Insets bottom="10.0" />
+                                </VBox.margin>
+                            </StackPane>
+
+                            <!-- PasswordField -->
+                            <StackPane>
+                                <PasswordField fx:id="passwordField" prefHeight="44.0" prefWidth="320.0" promptText="Enter your entity code" style="-fx-background-color: #f8f9fc; -fx-border-color: #cc8bd9; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 10; -fx-font-size: 13px; -fx-prompt-text-fill: #c0c8d4;" />
+                                <HBox alignment="CENTER_LEFT" maxHeight="15.0" minHeight="15.0" prefHeight="15.0" style="-fx-padding: 0 0 0 12; -fx-mouse-transparent: true;" translateY="-30.0">
+                                    <Label style="-fx-background-color: white; -fx-mouse-transparent: true;" text="Password" textFill="#9248a1" translateY="7.0">
+                                        <font>
+                                            <Font name="System Bold" size="18.0" />
+                                        </font>
+                                    </Label>
+                                </HBox>
+                            </StackPane>
+                        </children>
+                        <VBox.margin>
+                            <Insets top="40.0" />
+                        </VBox.margin>
+                    </VBox>
+
+                    <Label fx:id="errorLabel" prefHeight="22.0" prefWidth="490.0" translateX="60.0" translateY="28.0">
+                  <VBox.margin>
+                     <Insets left="20.0" />
+                  </VBox.margin></Label>
+
+                    <!-- Keep me signed in + Forgot password -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                            <Region HBox.hgrow="ALWAYS" />
+                        </children>
+                    </HBox>
+
+                    <!-- Log In button -->
+                    <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: #cc46cf; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 12;" text="Log In" translateX="100.0" translateY="10.0">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Button>
+                </children>
+            </VBox>
+        </children>
+    </HBox>
+</StackPane>

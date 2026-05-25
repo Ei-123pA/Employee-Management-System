@@ -1,0 +1,90 @@
+
+
+
+
+
+
+
+/* Cells styled as cards */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Header */
+.table-view .column-header{
+    -fx-background-color:  #cc46cf;
+
+}
+
+.table-view .column-header {
+
+    -fx-border-color: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+        -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #d0d0d0 transparent ;
+    -fx-padding: 30 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Rows */
+.table-row-cell {
+    -fx-border-color: transparent transparent #ecf0f1 transparent;
+
+}
+
+
+/* Cells */
+.table-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ================= STATUS COLORS ================= */
+
+
+.table-view .column-header .label {
+    -fx-padding: 20 0 20 0; /* top right bottom left */
+    -fx-alignment: CENTER;     /* center the text */
+}
+
+/* ================= ACTION BUTTON ================= */
+
+
+.table-cell {
+    -fx-text-overrun: clip;
+    -fx-wrap-text: false;
+}
+
+/* Header (ခေါင်းစီး) center */
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+/* Row cell text center */
+.table-cell {
+-fx-padding: 15 0;
+    -fx-alignment: CENTER;
+     -fx-border-color: transparent transparent transparent transparent;
+}
+
+.table-view .column-header-background {
+      /*.table-row-cell:odd {
+            -fx-background-color: #d8c5d9;
+        } သင်လိုချင်တဲ့ color */
+}
+
+
+
+.table-row-cell:selected {
+    -fx-background-color: #dff9fb;
+}

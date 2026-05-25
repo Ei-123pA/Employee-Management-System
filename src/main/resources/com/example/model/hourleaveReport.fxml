@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" style="-fx-background-color: #f1bff2;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.hourLeaveReport">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <!-- Card Box 1: Title and Search Box -->
+    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+        <padding>
+            <Insets bottom="15" left="20" right="20" top="15" />
+        </padding>
+
+        <!-- Header with Title and Search -->
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <!-- Title Section -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-size: 24;" text="⏰" />
+                <Label style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #6f1778;" text="Hour Leave Report">
+                    <font>
+                        <Font name="System Bold" size="22" />
+                    </font>
+                </Label>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Search Box Section -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #f5f5f5; -fx-background-radius: 25; -fx-padding: 8 20;">
+                <Label style="-fx-font-size: 16;" text="🔍" />
+                <TextField fx:id="searchField" promptText="Search by name, ID, department or role..." style="-fx-background-color: transparent; -fx-font-size: 14; -fx-pref-width: 280;">
+                    <font>
+                        <Font size="14" />
+                    </font>
+                </TextField>
+                <Button onAction="#clearSearch" style="-fx-background-color: transparent; -fx-cursor: hand;">
+                    <graphic>
+                        <Label style="-fx-font-size: 12; -fx-text-fill: #999;" text="✖" />
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+
+        <!-- Search hint -->
+        <Label style="-fx-font-size: 11; -fx-text-fill: #999; -fx-padding: 0 0 0 35;" text="💡 Tip: You can search by employee name, ID, department, or role" />
+    </VBox>
+
+    <!-- Card Box 2: Statistics Summary -->
+    <HBox alignment="CENTER" spacing="15">
+        <!-- Approved Card -->
+        <VBox alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, #c8e6c9); -fx-background-radius: 12; -fx-padding: 15 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 28;" text="✅" />
+            <Label style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;" text="Approved" />
+            <Label fx:id="approvedCount" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="0" />
+        </VBox>
+
+        <!-- Pending Card -->
+        <VBox alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #fff3e0, #ffe0b2); -fx-background-radius: 12; -fx-padding: 15 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 28;" text="⏳" />
+            <Label style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;" text="Pending" />
+            <Label fx:id="pendingCount" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #f39c12;" text="0" />
+        </VBox>
+
+        <!-- Rejected Card -->
+        <VBox alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #ffebee, #ffcdd2); -fx-background-radius: 12; -fx-padding: 15 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 28;" text="❌" />
+            <Label style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;" text="Rejected" />
+            <Label fx:id="rejectedCount" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" text="0" />
+        </VBox>
+
+        <!-- Total Card -->
+        <VBox alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #e8eaf6, #c5cae9); -fx-background-radius: 12; -fx-padding: 15 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 28;" text="📊" />
+            <Label style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;" text="Total" />
+            <Label fx:id="totalCount" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #6f1778;" text="0" />
+        </VBox>
+    </HBox>
+
+    <!-- Card Box 3: Hour Leave Report Table -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+        <padding>
+            <Insets bottom="15" left="15" right="15" top="15" />
+        </padding>
+
+        <!-- Table Header -->
+        <HBox alignment="CENTER_LEFT">
+            <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #6f1778;" text="📋 Hour Leave Request List" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label style="-fx-font-size: 11; -fx-text-fill: #999;" text="Click 'View Details' to review" />
+        </HBox>
+
+        <!-- Table View -->
+        <TableView fx:id="reportTable" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #f0f0f0; -fx-border-radius: 10;" stylesheets="@../../../styles/workReport.css">
+            <columns>
+                <TableColumn fx:id="colEmpId" prefWidth="100" style="-fx-font-weight: bold; -fx-alignment: CENTER;" text="Employee ID" />
+                <TableColumn fx:id="colName" prefWidth="160" style="-fx-font-weight: bold;" text="Employee Name" />
+                <TableColumn fx:id="colDepartment" prefWidth="130" style="-fx-font-weight: bold;" text="Department" />
+                <TableColumn fx:id="colRole" prefWidth="100" style="-fx-font-weight: bold;" text="Role" />
+                <TableColumn fx:id="leaveDate" prefWidth="100" style="-fx-font-weight: bold;" text="Date" />
+                <TableColumn fx:id="startTime" prefWidth="80" style="-fx-font-weight: bold;" text="Start Time" />
+                <TableColumn fx:id="endTime" prefWidth="80" style="-fx-font-weight: bold;" text="End Time" />
+                <TableColumn fx:id="totalHours" prefWidth="80" style="-fx-font-weight: bold;" text="Total Hrs" />
+                <TableColumn fx:id="colStatus" prefWidth="100" style="-fx-font-weight: bold; -fx-alignment: CENTER;" text="Status" />
+                <TableColumn fx:id="colAction" prefWidth="130" style="-fx-font-weight: bold; -fx-alignment: CENTER;" text="Action" />
+            </columns>
+            <placeholder>
+                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                    <Label style="-fx-font-size: 48;" text="📭" />
+                    <Label style="-fx-text-fill: #999; -fx-font-size: 14;" text="No hour leave reports found" />
+                    <Label style="-fx-text-fill: #ccc; -fx-font-size: 12;" text="Try adjusting your search" />
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <!-- Table Footer -->
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label style="-fx-font-size: 11; -fx-text-fill: #666;" text="Showing:" />
+            <Label fx:id="showingCount" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #6f1778;" text="0" />
+            <Label style="-fx-font-size: 11; -fx-text-fill: #666;" text="of" />
+            <Label fx:id="totalCountFooter" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #6f1778;" text="0" />
+            <Label style="-fx-font-size: 11; -fx-text-fill: #666;" text="requests" />
+        </HBox>
+    </VBox>
+</VBox>

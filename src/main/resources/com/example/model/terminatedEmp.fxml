@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720" prefWidth="1100" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.terminateEmp">
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="0" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets bottom="30" left="30" right="30" top="30" />
+            </padding>
+
+            <!-- Card Box 1: Header Card -->
+            <VBox maxWidth="1200" prefWidth="1200" spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                <padding>
+                    <Insets bottom="20" left="25" right="25" top="20" />
+                </padding>
+
+                <!-- Row 1: Title + Search Box -->
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" text="⚠️ Terminated Employees" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="txtFilter" prefWidth="350" promptText="🔍 Search by ID, name, department or role..." style="-fx-background-color: #F8F9FA; -fx-background-radius: 25; -fx-border-color: #DADDE1; -fx-border-radius: 25; -fx-border-width: 1; -fx-padding: 8 15; -fx-font-size: 13px;" />
+                </HBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;" />
+
+                <!-- Row 2: Filter Section -->
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" text="Filter by Department:" />
+                    <HBox fx:id="deptFilterContainer" spacing="10" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="lblTotalTerminated" style="-fx-background-color: #E8F0FE; -fx-text-fill: #3498DB; -fx-padding: 4 12; -fx-background-radius: 15; -fx-font-size: 12px;" text="0 employees" />
+                </HBox>
+            </VBox>
+
+            <!-- Spacing between cards -->
+            <Region prefHeight="20" />
+
+            <!-- Card Box 2: Table Card -->
+            <VBox maxWidth="1200" prefWidth="1200" spacing="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <VBox spacing="0" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets bottom="5" left="5" right="5" top="5" />
+                    </padding>
+
+                    <TableView fx:id="tableview" stylesheets="@../../../styles/workReport.css" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="pfImg" prefWidth="60" text="Photo" />
+                            <TableColumn fx:id="empId" prefWidth="100" text="Employee ID" />
+                            <TableColumn fx:id="name" prefWidth="150" text="Name" />
+                            <TableColumn fx:id="email" prefWidth="180" text="Email" />
+                            <TableColumn fx:id="dept" prefWidth="120" text="Department" />
+                            <TableColumn fx:id="role" prefWidth="120" text="Role" />
+                            <TableColumn fx:id="date" prefWidth="100" text="Resign Date" />
+                            <TableColumn fx:id="actionColumn" prefWidth="120" text="Action" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

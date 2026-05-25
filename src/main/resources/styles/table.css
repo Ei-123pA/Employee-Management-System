@@ -1,0 +1,55 @@
+/* Table base */
+.modern-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Header */
+.table-view .column-header-background {
+    -fx-background-color: #cc46cf;
+    -fx-padding: 10 0 10 0;
+}
+
+.table-view .column-header {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+
+
+/* Rows */
+.table-row-cell {
+    -fx-background-color: transparent;
+      /* -fx-padding: 4 0 4 0;small spacing between rows */
+    -fx-cell-size: 45px;   /* ensures enough height for text */
+}
+
+/* Cells styled as cards */
+.table-cell {
+    -fx-background-color: white;        /* card background */
+        -fx-background-insets: 0;           /* avoid clipping */
+
+        /*-fx-border-radius: 8;;*/
+        -fx-border-color: transparent;
+
+        -fx-padding: 0 12;                  /* vertical padding 0 avoids clipping */
+        -fx-font-weight: bold;
+        -fx-text-fill: black;
+        -fx-alignment: CENTER/* ensures text sits inside correctly */
+}
+
+/* Hover
+.table-row-cell:hover .table-cell {
+    -fx-background-color: #f8fbff;
+}*/
+
+/* Selected
+.table-row-cell:selected .table-cell {
+    -fx-background-color: #eef4ff;
+}*/
+
+/* Remove default lines
+.table-view .cell {
+    -fx-border-color: transparent;
+}*/

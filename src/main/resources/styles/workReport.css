@@ -1,0 +1,157 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-background-color: #f5f6fa;
+}
+
+/* ================= TITLE ================= */
+.label {
+    -fx-text-fill: #2c3e50;
+}
+
+/* ================= SEARCH FIELD ================= */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+}
+
+/* ================= FILTER BUTTONS ================= */
+.filter-btn {
+    -fx-background-radius: 5;
+    -fx-padding: 6 15;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.filter-btn:hover {
+    -fx-opacity: 0.9;
+}
+
+/* Pending */
+.filter-btn {
+
+    -fx-text-fill: white;
+}
+
+/* Approved */
+.button:contains("APPROVED") {
+    -fx-background-color:  #42f566;
+    -fx-text-fill: white;
+}
+
+/* Rejected */
+.button:contains("Rejected") {
+    -fx-background-color: #d9624a;
+    -fx-text-fill: white;
+}
+
+/* ================= TABLE VIEW ================= */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Header */
+.table-view .column-header-background {
+    -fx-background-color: #f8f9fb;
+
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+        -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #d0d0d0 transparent ;
+    -fx-padding: 30 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Rows */
+.table-row-cell {
+    -fx-border-color: transparent transparent #ecf0f1 transparent;
+
+}
+
+
+
+.table-row-cell:selected {
+    -fx-background-color: #dff9fb;
+}
+
+/* Cells */
+.table-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ================= STATUS COLORS ================= */
+.status-approved {
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+.status-rejected {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+.status-pending {
+    -fx-text-fill: #f39c12;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .label {
+    -fx-padding: 20 0 20 0; /* top right bottom left */
+    -fx-alignment: CENTER;     /* center the text */
+}
+
+/* ================= ACTION BUTTON ================= */
+.table-view .button {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 4 12;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.table-view .button:hover {
+    -fx-background-color: #27ae60;
+}
+
+.table-cell {
+    -fx-text-overrun: clip;
+    -fx-wrap-text: false;
+}
+
+/* Header (ခေါင်းစီး) center */
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+/* Row cell text center */
+.table-cell {
+    -fx-alignment: CENTER;
+    -fx-padding: 10px 0;
+     -fx-border-color: transparent transparent transparent transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color:  #cc46cf;   /* သင်လိုချင်တဲ့ color */
+}
+
+.

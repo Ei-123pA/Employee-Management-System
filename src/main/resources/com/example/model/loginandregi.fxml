@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane fx:id="rootStackPane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.loginandregcon">
+
+    <!-- Background Image -->
+    <ImageView fitHeight="900.0" fitWidth="1600.0" preserveRatio="false" StackPane.alignment="CENTER">
+        <image>
+            <Image backgroundLoading="true" smooth="true" url="@bg.png" />
+        </image>
+    </ImageView>
+
+    <!-- Dark Overlay for text readability -->
+    <StackPane maxWidth="1400.0" minWidth="1400.0" prefHeight="700.0" prefWidth="1400.0" StackPane.alignment="CENTER" />
+
+    <!-- Main Content -->
+    <BorderPane fx:id="mainBorderPane" maxWidth="1400" StackPane.alignment="CENTER">
+
+        <!-- Top Navigation Bar -->
+        <top>
+            <HBox alignment="CENTER" spacing="30" style="-fx-background-color: transparent; -fx-padding: 25 50;">
+                <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitHeight="59.0" fitWidth="218.0" pickOnBounds="true" preserveRatio="true" scaleX="3.0" scaleY="3.0" translateY="10.0">
+                        <image>
+                            <Image url="@emplogo.png" />
+                        </image>
+                        <HBox.margin>
+                            <Insets right="20.0" />
+                        </HBox.margin>
+                    </ImageView>
+                    <Label prefHeight="58.0" prefWidth="174.0" style="-fx-text-fill: white; -fx-font-weight: bold;" text="WorkHub" translateY="-10.0">
+                        <font>
+                            <Font name="System Bold" size="38.0" />
+                        </font>
+                    </Label>
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="45" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="homeButton" onMouseClicked="#handleHomeButton" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-border-color: white; -fx-border-radius: 25; -fx-background-radius: 25; -fx-padding: 8 25; -fx-cursor: hand;" text="Home">
+                    <effect>
+                        <DropShadow color="rgba(0,0,0,0.15)" radius="5" />
+                    </effect>
+                </Button>
+
+                <Button fx:id="registerButton" onMouseClicked="#handleRegisterButton" style="-fx-background-color: white; -fx-text-fill: #6C63FF; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 25; -fx-padding: 8 25; -fx-cursor: hand;" text="Register">
+                    <effect>
+                        <DropShadow color="rgba(0,0,0,0.15)" radius="5" />
+                    </effect>
+                </Button>
+                <Button fx:id="loginButton" onMouseClicked="#handleLoginButton" style="-fx-background-color: white; -fx-text-fill: #6C63FF; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 25; -fx-padding: 8 25; -fx-cursor: hand;" text="Login">
+                    <effect>
+                        <DropShadow color="rgba(0,0,0,0.15)" radius="5" />
+                    </effect>
+                </Button>
+            </HBox>
+        </top>
+
+        <!-- Center Content -->
+        <center>
+            <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1400.0" spacing="0" style="-fx-background-color: transparent;">
+                <HBox prefHeight="358.0" prefWidth="1400.0">
+                    <children>
+                        <ImageView fx:id="leftImage" fitHeight="341.0" fitWidth="562.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="20.0">
+                            <Image url="@employee_nobg.png" />
+                        </ImageView>
+
+                        <!-- Hero Section -->
+                        <VBox alignment="CENTER" prefHeight="279.0" prefWidth="815.0" spacing="15" style="-fx-padding: 40 20 30 20;" translateX="90.0" translateY="-50.0">
+                            <Text fx:id="titleText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="A better way to manage " textAlignment="CENTER" wrappingWidth="603.0">
+                                <font>
+                                    <Font name="System Bold" size="39.0" />
+                                </font>
+                            </Text>
+
+                            <Label style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 16;" text="Workforce management, beautifully simplified.">
+                                <font>
+                                    <Font size="16" />
+                                </font>
+                            </Label>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Spacer -->
+                <Region prefHeight="40" />
+
+                <!-- Features Cards Row -->
+                <HBox alignment="CENTER" prefHeight="273.0" prefWidth="1396.0" spacing="35" style="-fx-padding: 0 50;" translateY="300.0">
+                    <!-- Card 1 - Business Intelligence -->
+                    <VBox fx:id="cardBox1" alignment="TOP_CENTER" maxWidth="261.0" prefHeight="260.0" prefWidth="260.0" spacing="18" style="-fx-background-color: #8b32a8; -fx-background-radius: 24; -fx-padding: 30 25; -fx-min-width: 240; -fx-max-width: 260;" translateY="-280.0">
+                        <effect><DropShadow color="rgba(0,0,0,0.2)" offsetY="5" radius="15" /></effect>
+
+                        <!-- ✅ Fixed: Image with Circle Clip -->
+                        <ImageView fx:id="cardImage1" fitHeight="70" fitWidth="70" preserveRatio="true">
+                            <clip>
+                                <Circle radius="35" />
+                            </clip>
+                            <Image url="@business.png" />
+                        </ImageView>
+
+                        <Label style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" text="Business Intelligence" textAlignment="CENTER" wrapText="true" />
+                        <Label style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 14;" text="Design, modern and trendy in style. affordable price." textAlignment="CENTER" wrapText="true" />
+                    </VBox>
+
+                    <!-- Card 2 - Built By You -->
+                    <VBox fx:id="cardBox2" alignment="TOP_CENTER" spacing="18" style="-fx-background-color: #8b32a8; -fx-background-radius: 24; -fx-padding: 30 25; -fx-min-width: 240; -fx-max-width: 260;" translateY="0">
+                        <effect><DropShadow color="rgba(0,0,0,0.2)" offsetY="5" radius="15" /></effect>
+
+                        <!-- ✅ Fixed: Image with Circle Clip -->
+                        <ImageView fx:id="cardImage2" fitHeight="70" fitWidth="70" preserveRatio="true">
+                            <clip>
+                                <Circle radius="35" />
+                            </clip>
+                            <Image url="@self-reflection.png" />
+                        </ImageView>
+
+                        <Label style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" text="Built By You" textAlignment="CENTER" wrapText="true" />
+                        <Label style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 14;" text="Explore pages that are not only beautiful but also easy to use." textAlignment="CENTER" wrapText="true" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand;" text="Learn More →" />
+                    </VBox>
+
+                    <!-- Card 3 - What You Deserve -->
+                    <VBox fx:id="cardBox3" alignment="TOP_CENTER" spacing="18" style="-fx-background-color: #8b32a8; -fx-background-radius: 24; -fx-padding: 30 25; -fx-min-width: 240; -fx-max-width: 260;" translateY="-280.0">
+                        <effect><DropShadow color="rgba(0,0,0,0.2)" offsetY="5" radius="15" /></effect>
+
+                        <!-- ✅ Fixed: Image with Circle Clip -->
+                        <ImageView fx:id="cardImage3" fitHeight="70" fitWidth="70" preserveRatio="true">
+                            <clip>
+                                <Circle radius="35" />
+                            </clip>
+                            <Image url="@affection.png" />
+                        </ImageView>
+
+                        <Label style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" text="What You Deserve" textAlignment="CENTER" wrapText="true" />
+                        <Label style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 14;" text="Imagine yourself as a happy user. making your app more fun." textAlignment="CENTER" wrapText="true" />
+                    </VBox>
+                </HBox>
+
+                <!-- Spacer -->
+                <Region prefHeight="60" />
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>

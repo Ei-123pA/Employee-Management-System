@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.StackedAreaChart?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+
+<AnchorPane prefHeight="700" prefWidth="1100" stylesheets="@../../../styles/attlist.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.model.attLists">
+
+    <VBox spacing="20" stylesheets="@../../../styles/attlist.css" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+
+        <!-- TOP STATS - Employee Selection & Date Filter -->
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+
+            <!-- Title -->
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Employee Attendance" />
+                <Label style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;" text="Select employee and date to view attendance" />
+            </VBox>
+
+            <!-- Employee Selection -->
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" text="Select Employee" />
+                <ComboBox fx:id="cmbEmployee" prefWidth="250" prefHeight="45" promptText="Choose employee..." style="-fx-background-color: white; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 10;" />
+            </VBox>
+
+            <!-- Date Selection -->
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" text="Select Date" />
+                <DatePicker fx:id="dateSearch" maxWidth="400.0" prefHeight="45.0" promptText="Choose a date..." styleClass="premium-datepicker" style="-fx-background-color: white; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8;" />
+            </VBox>
+
+            <!-- Search Button -->
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" text="Action" />
+                <Button fx:id="btnSearch" text="🔍 Search" prefHeight="45" prefWidth="120" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" />
+            </VBox>
+
+        </HBox>
+
+        <!-- TABLE -->
+        <TableView fx:id="tableView" prefHeight="425.0" prefWidth="1060.0" stylesheets="@../../../styles/attlist.css">
+            <columns>
+                <TableColumn fx:id="empId" text="Emp ID" prefWidth="100" />
+                <TableColumn fx:id="name" text="Employee Name" prefWidth="200" />
+                <TableColumn fx:id="colDate" text="Date" prefWidth="120" />
+                <TableColumn fx:id="chkIn" text="Check In" prefWidth="120" />
+                <TableColumn fx:id="chkOut" text="Check Out" prefWidth="120" />
+                <TableColumn fx:id="status" text="Status" prefWidth="150" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+
+        <!-- Record Count Label -->
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="lblRecordCount" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="0 records found" />
+        </HBox>
+
+        <!-- GRAPH (Working Hours Chart) -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Working Hours Trend (Last 7 Days)" />
+            <StackedAreaChart fx:id="wavyChart" createSymbols="true" horizontalGridLinesVisible="false" verticalGridLinesVisible="false" prefHeight="250">
+                <xAxis>
+                    <CategoryAxis side="BOTTOM" tickLabelFill="#bdc3c7" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis side="LEFT" tickLabelFill="#bdc3c7" tickUnit="2" upperBound="12" label="Hours" />
+                </yAxis>
+            </StackedAreaChart>
+        </VBox>
+
+    </VBox>
+</AnchorPane>

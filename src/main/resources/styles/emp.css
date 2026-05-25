@@ -1,0 +1,49 @@
+/* Sidebar Menu Button Styles */
+.sidebar-menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10 15;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+/* Hover Effect for Text Menu */
+.sidebar-menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Active State for Text Menu */
+.sidebar-menu-btn.active {
+    -fx-background-color: #8e24aa;
+    -fx-text-fill: #fffd89;
+    -fx-border-color: white;
+    -fx-border-width: 0 0 0 4px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+/* Icon Menu Button Styles */
+.icon-menu-btn {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 10;
+    -fx-background-radius: 10px;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+/* Hover Effect for Icon Menu */
+.icon-menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Active State for Icon Menu */
+.icon-menu-btn.active {
+    -fx-background-color: #8e24aa;
+    -fx-text-fill: #fffd89;
+}

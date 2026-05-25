@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="example">
+    <CLASSES />
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/java/com/example" />
+      <root url="file://$PROJECT_DIR$/../../../javafx/src/main/java" />
+    </SOURCES>
+  </library>
+</component>

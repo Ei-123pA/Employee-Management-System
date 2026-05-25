@@ -1,0 +1,121 @@
+/* Root background */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Arial";
+    -fx-background-color: #f3f6fb;
+}
+
+/* Main card */
+.vbox {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+}
+
+/* Header bar */
+.hbox {
+    -fx-font-size: 13px;
+}
+
+.header {
+    -fx-background-color: #3f3f3f;
+    -fx-background-radius: 6 6 0 0;
+}
+
+/* Header buttons */
+.header .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+/* Text fields */
+.text-field {
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 4 8 4;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused {
+    -fx-border-color: transparent transparent #1a73e8 transparent;
+}
+
+/* Text area */
+.text-area {
+    -fx-background-radius: 4;
+    -fx-border-color: #e0e0e0;
+    -fx-font-size: 13px;
+}
+
+.text-area .content {
+    -fx-padding: 10;
+}
+
+/* Signature card */
+.signature {
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+/* Signature name */
+.signature-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* Muted text */
+.muted {
+    -fx-text-fill: #6b6b6b;
+}
+
+/* Social buttons */
+.social-btn {
+    -fx-background-color: #f1f3f4;
+    -fx-background-radius: 50%;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-font-size: 11px;
+}
+
+/* Footer toolbar */
+.footer {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Send button */
+.send-btn {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 6 18;
+}
+
+/* Icon buttons */
+.icon-btn {
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.icon-btn:hover {
+    -fx-background-color: #f1f3f4;
+    -fx-background-radius: 4;
+}
+
+/* Left labels (To / Subject) */
+.field-label {
+    -fx-min-width: 60;
+    -fx-text-fill: #5f6368;
+    -fx-font-size: 12px;
+}
+
+/* Align fields cleanly */
+.text-field {
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 4 8 4;
+    -fx-font-size: 13px;
+}

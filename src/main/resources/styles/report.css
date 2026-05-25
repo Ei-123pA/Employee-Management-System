@@ -1,0 +1,112 @@
+/* ====== BASE INPUT STYLE ====== */
+.text-field,
+.text-area
+ {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+
+    -fx-font-size: 13px;
+    -fx-text-fill: #111827;
+    -fx-padding: 8 12;
+}
+
+.combo-box,.date-picker{
+   -fx-border-radius:10;
+   -fx-padding:5 12;
+   -fx-border-color: #d1d5db;
+       -fx-border-width: 1;
+       -fx-background-color: #f9fafb;
+           -fx-background-radius: 10;
+}
+
+.date-picker{
+-fx-padding:0 0;
+}
+
+/* Remove default focus ring */
+.text-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #10b981;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.35), 6, 0, 0, 0);
+}
+
+/* TextArea padding fix */
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+.text-field .prompt-text,
+.text-area .prompt-text,
+.combo-box .prompt-text,
+.date-picker .text-field .prompt-text {
+    -fx-fill: #9ca3af;   /* light gray */
+}
+
+
+
+/* ComboBox arrow */
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #6b7280;
+}
+
+/* DatePicker calendar button */
+.date-picker .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker .arrow {
+    -fx-background-color: #6b7280;
+}
+
+/* Hover effect */
+.text-field:hover,
+.text-area:hover,
+.combo-box:hover,
+.date-picker:hover {
+    -fx-border-color: #9ca3af;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7280;
+    -fx-font-weight: 600;
+}
+
+.text-area {
+    -fx-padding: 10;
+}
+
+.submit-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 40;
+    -fx-background-radius: 8;
+}
+
+.submit-btn:hover {
+    -fx-background-color: #059669;
+}
+
+.rounded-box {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 10; /* optional, for spacing inside */
+}
+
+
